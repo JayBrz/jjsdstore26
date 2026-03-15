@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JJD Store</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --black: #111;
+        --dark: #222;
+        --mid: #666;
+        --light: #aaa;
+        --border: #e5e5e5;
+        --bg: #f7f7f7;
+        --white: #fff;
+        --blue: #2563eb;
+        --blue-h: #1d4ed8;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--white);
+        color: var(--black);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* HEADER */
+      header {
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .hdr {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 48px);
+        height: clamp(56px, 7vw, 72px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .logo {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(20px, 3vw, 28px);
+        color: var(--black);
+        text-decoration: none;
+        letter-spacing: -0.01em;
+        flex-shrink: 0;
+      }
+      .logo span {
+        color: var(--light);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 300;
+        font-size: 0.62em;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-left: 5px;
+      }
+      .srch {
+        flex: 1;
+        max-width: 400px;
+        display: flex;
+        align-items: center;
+        background: var(--bg);
+        border-radius: 10px;
+        padding: 0 14px;
+        gap: 10px;
+        border: 1.5px solid transparent;
+        transition: border-color 0.2s;
+      }
+      .srch:focus-within {
+        border-color: var(--black);
+        background: var(--white);
+      }
+      .srch svg {
+        flex-shrink: 0;
+        color: var(--light);
+      }
+      .srch input {
+        border: none;
+        background: transparent;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        color: var(--black);
+        outline: none;
+        width: 100%;
+        padding: 11px 0;
+      }
+      .srch input::placeholder {
+        color: var(--light);
+      }
+      .cart-btn {
+        position: relative;
+        background: var(--black);
+        color: var(--white);
+        border: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.2s;
+        flex-shrink: 0;
+      }
+      .cart-btn:hover {
+        background: var(--dark);
+      }
+      .cbadge {
+        background: var(--white);
+        color: var(--black);
+        font-size: 11px;
+        font-weight: 700;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* HERO */
+      .hero {
+        background: var(--black);
+        color: var(--white);
+        padding: clamp(48px, 8vw, 100px) clamp(16px, 4vw, 48px);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 80% 60% at 50% 0%,
+          rgba(255, 255, 255, 0.04),
+          transparent
+        );
+      }
+      .hero-eye {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 18px;
+      }
+      .hero h1 {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(36px, 6vw, 80px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin-bottom: 18px;
+        position: relative;
+      }
+      .hero p {
+        font-size: clamp(14px, 1.5vw, 17px);
+        color: rgba(255, 255, 255, 0.5);
+        max-width: 460px;
+        margin: 0 auto 32px;
+        line-height: 1.7;
+      }
+      .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--white);
+        color: var(--black);
+        padding: 14px 30px;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        transition: opacity 0.2s;
+      }
+      .hero-btn:hover {
+        opacity: 0.88;
+      }
+
+      /* PRODUCTS */
+      .prod-sec {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 48px);
+      }
+      .prod-sec h2 {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(22px, 3vw, 36px);
+        letter-spacing: -0.02em;
+        margin-bottom: clamp(20px, 3vw, 36px);
+      }
+      .prod-sec h2 em {
+        font-style: normal;
+        color: var(--light);
+      }
+
+      /* GRID */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+        gap: clamp(12px, 2vw, 24px);
+      }
+
+      /* CARD */
+      .pcard {
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--white);
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .pcard:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+      }
+      .pcard:active {
+        transform: scale(0.98);
+      }
+      .pcard-img {
+        width: 100%;
+        aspect-ratio: 1;
+        background: var(--bg);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .pcard-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .pcard:hover .pcard-img img {
+        transform: scale(1.05);
+      }
+      .no-img {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--light);
+        font-size: 12px;
+      }
+      .no-img svg {
+        opacity: 0.25;
+      }
+      .pbadge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--black);
+        color: var(--white);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 4px 9px;
+        border-radius: 6px;
+      }
+      .pbadge.sale {
+        background: #e53935;
+      }
+      .pbody {
+        padding: clamp(12px, 2vw, 16px);
+      }
+      .pname {
+        font-size: clamp(13px, 1.2vw, 15px);
+        font-weight: 600;
+        margin-bottom: 6px;
+        line-height: 1.4;
+        color: var(--black);
+      }
+      .pprice {
+        font-size: clamp(15px, 1.5vw, 18px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .pprice .old {
+        font-size: 0.78em;
+        color: var(--light);
+        text-decoration: line-through;
+        margin-left: 6px;
+        font-weight: 400;
+      }
+
+      /* MODAL */
+      .mov {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(12px, 3vw, 32px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .mov.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal {
+        background: var(--white);
+        border-radius: 20px;
+        width: 100%;
+        max-width: 860px;
+        max-height: 90vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        transform: scale(0.94) translateY(16px);
+        transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.64, 1);
+        position: relative;
+      }
+      .mov.open .modal {
+        transform: scale(1) translateY(0);
+      }
+      .mcls {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 10;
+        background: var(--bg);
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--mid);
+        transition: all 0.2s;
+      }
+      .mcls:hover {
+        background: var(--black);
+        color: var(--white);
+      }
+      .mbody {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 400px;
+      }
+      .mimg {
+        background: var(--bg);
+        border-radius: 20px 0 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        min-height: 360px;
+      }
+      .mimg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .no-img-lg {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        color: var(--light);
+        font-size: 13px;
+      }
+      .no-img-lg svg {
+        opacity: 0.2;
+      }
+      .minfo {
+        padding: clamp(24px, 4vw, 40px);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .mbadge {
+        display: inline-block;
+        width: fit-content;
+        background: var(--black);
+        color: var(--white);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 6px;
+      }
+      .mbadge.sale {
+        background: #e53935;
+      }
+      .mname {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(20px, 3vw, 30px);
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+      .mprice {
+        font-size: clamp(22px, 3vw, 32px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+      .mprice .old {
+        font-size: 0.62em;
+        color: var(--light);
+        text-decoration: line-through;
+        margin-left: 8px;
+        font-weight: 400;
+      }
+      .mdesc {
+        font-size: 14px;
+        color: var(--mid);
+        line-height: 1.75;
+        flex: 1;
+      }
+      .mactions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: auto;
+      }
+      .btn-cart {
+        width: 100%;
+        padding: 14px;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 2px solid var(--black);
+        background: var(--white);
+        color: var(--black);
+        transition: all 0.2s;
+      }
+      .btn-cart:hover {
+        background: var(--black);
+        color: var(--white);
+      }
+      .btn-buy {
+        width: 100%;
+        padding: 14px;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: none;
+        background: var(--blue);
+        color: var(--white);
+        transition: background 0.2s;
+      }
+      .btn-buy:hover {
+        background: var(--blue-h);
+      }
+      .mship {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--mid);
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .mship svg {
+        color: #16a34a;
+        flex-shrink: 0;
+      }
+
+      /* IG POPUP */
+      .igov {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 300;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .igov.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .igbox {
+        background: var(--white);
+        border-radius: 20px;
+        width: 100%;
+        max-width: 400px;
+        padding: clamp(28px, 5vw, 44px);
+        text-align: center;
+        transform: scale(0.9);
+        transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.64, 1);
+      }
+      .igov.open .igbox {
+        transform: scale(1);
+      }
+      .igico {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        margin: 0 auto 20px;
+        background: linear-gradient(
+          135deg,
+          #f09433,
+          #e6683c,
+          #dc2743,
+          #cc2366,
+          #bc1888
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .igbox h3 {
+        font-family: "DM Serif Display", serif;
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+      .igbox p {
+        font-size: 14px;
+        color: var(--mid);
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+      .iglink {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(
+          135deg,
+          #f09433,
+          #e6683c,
+          #dc2743,
+          #cc2366,
+          #bc1888
+        );
+        color: var(--white);
+        padding: 14px 24px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+        transition: opacity 0.2s;
+        margin-bottom: 12px;
+      }
+      .iglink:hover {
+        opacity: 0.88;
+      }
+      .igcls {
+        background: none;
+        border: none;
+        color: var(--mid);
+        font-size: 13px;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        transition: color 0.2s;
+        padding: 4px;
+      }
+      .igcls:hover {
+        color: var(--black);
+      }
+
+      /* CART DRAWER */
+      .dov {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 150;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .dov.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(420px, 100vw);
+        height: 100vh;
+        background: var(--white);
+        z-index: 151;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -4px 0 32px rgba(0, 0, 0, 0.12);
+      }
+      .drawer.open {
+        transform: translateX(0);
+      }
+      .dhead {
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .dhead h3 {
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .clsx {
+        background: var(--bg);
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        font-size: 17px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      .clsx:hover {
+        background: var(--border);
+      }
+      .ditems {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px 24px;
+      }
+      .empty-c {
+        text-align: center;
+        padding: 60px 16px;
+        color: var(--light);
+      }
+      .empty-c svg {
+        margin: 0 auto 12px;
+        display: block;
+        opacity: 0.3;
+      }
+      .empty-c p {
+        font-size: 14px;
+      }
+      .citem {
+        display: flex;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .citem:last-child {
+        border-bottom: none;
+      }
+      .cimg {
+        width: 68px;
+        height: 68px;
+        background: var(--bg);
+        border-radius: 10px;
+        overflow: hidden;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cimg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cinfo {
+        flex: 1;
+      }
+      .cname {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 3px;
+        line-height: 1.4;
+      }
+      .cprice {
+        font-size: 12px;
+        color: var(--mid);
+      }
+      .cqty {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .qb {
+        width: 26px;
+        height: 26px;
+        border: 1px solid var(--border);
+        background: var(--white);
+        border-radius: 6px;
+        font-size: 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+      }
+      .qb:hover {
+        border-color: var(--black);
+        background: var(--black);
+        color: var(--white);
+      }
+      .qn {
+        font-size: 13px;
+        font-weight: 700;
+        min-width: 18px;
+        text-align: center;
+      }
+      .cdel {
+        background: none;
+        border: none;
+        color: var(--light);
+        font-size: 17px;
+        cursor: pointer;
+        margin-left: auto;
+        align-self: flex-start;
+        transition: color 0.2s;
+      }
+      .cdel:hover {
+        color: #e53935;
+      }
+      .dfoot {
+        padding: 20px 24px;
+        border-top: 1px solid var(--border);
+      }
+      .sub {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+      .sub b {
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .dnote {
+        font-size: 11px;
+        color: var(--light);
+        margin-bottom: 16px;
+      }
+      .ckbtn {
+        width: 100%;
+        padding: 15px;
+        background: var(--black);
+        color: var(--white);
+        border: none;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: background 0.2s;
+      }
+      .ckbtn:hover {
+        background: var(--dark);
+      }
+
+      /* FOOTER */
+      .foot {
+        border-top: 1px solid var(--border);
+        padding: clamp(32px, 5vw, 56px) clamp(16px, 4vw, 48px);
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 32px;
+        align-items: start;
+      }
+      .fb p {
+        font-size: 13px;
+        color: var(--light);
+        margin-top: 10px;
+        line-height: 1.7;
+        max-width: 280px;
+      }
+      .fp h4 {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--light);
+        margin-bottom: 12px;
+        text-align: right;
+      }
+      .paybadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .foot-bot {
+        border-top: 1px solid var(--border);
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 18px clamp(16px, 4vw, 48px);
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--light);
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      /* TOAST */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: var(--black);
+        color: var(--white);
+        padding: 13px 22px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        opacity: 0;
+        transition: all 0.3s cubic-bezier(0.34, 1.3, 0.64, 1);
+        z-index: 400;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 640px) {
+        .mbody {
+          grid-template-columns: 1fr;
+        }
+        .mimg {
+          border-radius: 20px 20px 0 0;
+          min-height: 260px;
+        }
+        .srch {
+          display: none;
+        }
+        .foot {
+          grid-template-columns: 1fr;
+        }
+        .fp h4 {
+          text-align: left;
+        }
+      }
+      @media (min-width: 1920px) {
+        .grid {
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="hdr">
+        <a class="logo" href="#">JJD<span>Store</span></a>
+        <div class="srch">
+          <svg
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Pesquisar produtos…"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+          />
+        </div>
+        <button class="cart-btn" onclick="toggleDrawer()">
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            viewBox="0 0 24 24"
+          >
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          Carrinho
+          <span class="cbadge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-eye">Bem-vindo à JJD Store</div>
+      <h1>Os melhores<br />produtos, para ti.</h1>
+      <p>
+        Qualidade e estilo numa só loja. Descobre a nossa coleção e encontra o
+        que procuras.
+      </p>
+      <button
+        class="hero-btn"
+        onclick="
+          document
+            .getElementById('produtos')
+            .scrollIntoView({ behavior: 'smooth' })
+        "
+      >
+        <svg
+          width="15"
+          height="15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          viewBox="0 0 24 24"
+        >
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+        Ver Produtos
+      </button>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="prod-sec" id="produtos">
+      <h2>Todos os produtos <em id="pcount"></em></h2>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="foot">
+      <div class="fb">
+        <div
+          class="logo"
+          style="
+            font-family: &quot;DM Serif Display&quot;, serif;
+            font-size: 22px;
+          "
+        >
+          JJD<span
+            style="
+              color: var(--light);
+              font-family: &quot;DM Sans&quot;, sans-serif;
+              font-weight: 300;
+              font-size: 0.62em;
+              letter-spacing: 0.06em;
+              text-transform: uppercase;
+              margin-left: 5px;
+            "
+            >Store</span
+          >
+        </div>
+        <p>
+          A tua loja de confiança. Produtos com qualidade e atendimento
+          personalizado pelo Instagram.
+        </p>
+      </div>
+      <div class="fp">
+        <h4>Método de Pagamento</h4>
+        <div class="paybadge">
+          <svg
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+          </svg>
+          MB Way
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 JJD Store. Todos os direitos reservados.</span>
+      <span>Pagamentos via MB Way 🇵🇹</span>
+    </div>
+
+    <!-- MODAL -->
+    <div class="mov" id="mov" onclick="closeMov(event)">
+      <div class="modal" id="modal">
+        <button class="mcls" onclick="closeMov2()">✕</button>
+        <div class="mbody" id="mbody"></div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM POPUP -->
+    <div class="igov" id="igov" onclick="closeIgov(event)">
+      <div class="igbox">
+        <div class="igico">
+          <svg width="30" height="30" fill="white" viewBox="0 0 24 24">
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+            />
+          </svg>
+        </div>
+        <h3>Finalizar via Instagram</h3>
+        <p>
+          Para completar a tua compra, envia-nos uma mensagem no Instagram com o
+          nome do produto e o teu número MB Way. Respondemos em minutos! 🚀
+        </p>
+        <a class="iglink" href="#" id="iglink" target="_blank">
+          <svg width="18" height="18" fill="white" viewBox="0 0 24 24">
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+            />
+          </svg>
+          Abrir Instagram
+        </a>
+        <button
+          class="igcls"
+          onclick="document.getElementById('igov').classList.remove('open')"
+        >
+          Fechar
+        </button>
+      </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="dov" id="dov" onclick="toggleDrawer()"></div>
+    <div class="drawer" id="drawer">
+      <div class="dhead">
+        <h3>Carrinho (<span id="dcount">0</span>)</h3>
+        <button class="clsx" onclick="toggleDrawer()">✕</button>
+      </div>
+      <div class="ditems" id="ditems">
+        <div class="empty-c">
+          <svg
+            width="48"
+            height="48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <p>O teu carrinho está vazio</p>
+        </div>
+      </div>
+      <div class="dfoot" id="dfoot" style="display: none">
+        <div class="sub"><span>Subtotal</span><b id="dtotal">€0.00</b></div>
+        <div class="dnote">
+          Pagamento via MB Way · Envio calculado no checkout
+        </div>
+        <button class="ckbtn" onclick="openIgNow()">
+          <svg
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+          Finalizar Compra
+        </button>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // ════════════════════════════════════════
+      //  EDITA AQUI OS TEUS PRODUTOS
+      //  img: URL da foto (ou "" para placeholder)
+      //  badge: "novo" | "sale" | null
+      // ════════════════════════════════════════
+      const PRODUCTS = [
+        {
+          id: 1,
+          name: "UrbanLite Crossbody Bag",
+          price: 29.99,
+          oldPrice: 39.99,
+          img: "3.png",
+          desc: "Modern Lightweight Crossbody Bag – Adjustable Strap, Comfortable Single-Shoulder Design, Perfect for Everyday Style and Convenience.",
+          badge: "novo",
+        },
+        {
+          id: 2,
+          name: "Wireless Bluetooth Earbuds with Charging Case",
+          price: 49.99,
+          oldPrice: null,
+          img: "2.png",
+          desc: "Enjoy high-quality audio with lightweight wireless earbuds built for daily life. With touch controls, a portable charging case, and stable Bluetooth connection, you can listen anywhere with comfort and style.",
+          badge: null,
+        },
+        {
+          id: 3,
+          name: "Graphic Print T-Shirt – Size M",
+          price: 19.99,
+          oldPrice: 29.99,
+          img: "shirt1.png",
+          desc: "Upgrade your style with this modern graphic T-shirt. Featuring a clean design with a standout center print, it’s perfect for casual wear and everyday comfort. Size M.",
+          badge: "sale",
+        },
+        {
+          id: 4,
+          name: "Nike Dunk Low",
+          price: 139.99,
+          oldPrice: null,
+          img: "4.png",
+          desc: "Nike Dunk Low “Syracuse” (2025) Tamanho: EU 36  Cor: Laranja e Branco (NOVO) ",
+          badge: null,
+        },
+        {
+          id: 5,
+          name: "JORDAN 23",
+          price: 52.99,
+          oldPrice: 69.99,
+          img: "jordanshirt.png",
+          desc: "JORDAN 23 UNISEX - Top - black",
+          badge: "sale",
+        },
+        {
+          id: 6,
+          name: "Dragon Pattern Silicone Cover for PlayStation 4 Controller",
+          price: 4.99,
+          oldPrice: null,
+          img: "ps4controle.png",
+          desc: "Level up your gaming setup with a dragon-style silicone controller cover for PlayStation 4. Designed for comfort and control, it features an anti-slip grip, soft feel, and durable protection.",
+          badge: "novo",
+        },
+        {
+          id: 7,
+          name: "Adjustable Hand Grip Strengthener – Finger & Forearm Trainer",
+          price: 6.99,
+          oldPrice: null,
+          img: "fingerG.png",
+          desc: "Build stronger hands, wrists, and forearms with this powerful grip strengthener. Its compact design makes it perfect for training anytime, anywhere.",
+          badge: null,
+        },
+        {
+          id: 8,
+          name: "4-Pack Sneaker Crease Protectors – Anti-Wrinkle Shoe Guards",
+          price: 3.99,
+          oldPrice: 9.99,
+          img: "Shoe Crease.png",
+          desc: "Extend the life of your sneakers with these crease protectors. Flexible, lightweight, and easy to insert, they help prevent wrinkles and keep your shoes looking fresh.",
+          badge: "sale",
+        },
+        {
+          id: 9,
+          name: "Stylish Punk AK47 Keychain & Bag Pendant – Durable Alloy Gift",
+          price: 2.37,
+          oldPrice: null,
+          img: "AK47.png",
+          desc: "Express your individuality with this punk AK47 keychain. Durable alloy construction, eye-catching design, and ideal as a gift or personal accessory.",
+        },
+      ];
+
+      const IG = "jayrevasz";
+      // ════════════════════════════════════════
+
+      let cart = [];
+
+      function renderGrid(list) {
+        const g = document.getElementById("grid");
+        document.getElementById("pcount").textContent =
+          `— ${list.length} artigos`;
+        if (!list.length) {
+          g.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:64px 16px;color:var(--light)">
+      <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 12px;display:block;opacity:.25"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <p style="font-size:16px;font-weight:600">Nenhum produto encontrado</p></div>`;
+          return;
+        }
+        g.innerHTML = list
+          .map((p) => {
+            const bdg = p.badge
+              ? `<div class="pbadge${p.badge === "sale" ? " sale" : ""}">${p.badge === "sale" ? "SALE" : "NOVO"}</div>`
+              : "";
+            const img = p.img
+              ? `<img src="${p.img}" alt="${p.name}" loading="lazy"/>`
+              : `<div class="no-img"><svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Sem imagem</span></div>`;
+            const op = p.oldPrice
+              ? `<span class="old">€${p.oldPrice.toFixed(2)}</span>`
+              : "";
+            return `<div class="pcard" onclick="openModal(${p.id})">
+      <div class="pcard-img">${bdg}${img}</div>
+      <div class="pbody"><div class="pname">${p.name}</div><div class="pprice">€${p.price.toFixed(2)}${op}</div></div>
+    </div>`;
+          })
+          .join("");
+      }
+
+      function handleSearch(v) {
+        const q = v.toLowerCase().trim();
+        renderGrid(
+          q
+            ? PRODUCTS.filter(
+                (p) =>
+                  p.name.toLowerCase().includes(q) ||
+                  p.desc.toLowerCase().includes(q),
+              )
+            : PRODUCTS,
+        );
+      }
+
+      // ─── MODAL ───
+      function openModal(id) {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) return;
+        const bdg = p.badge
+          ? `<div class="mbadge${p.badge === "sale" ? " sale" : ""}">${p.badge === "sale" ? "SALE" : "NOVO"}</div>`
+          : "";
+        const op = p.oldPrice
+          ? `<span class="old">€${p.oldPrice.toFixed(2)}</span>`
+          : "";
+        const img = p.img
+          ? `<img src="${p.img}" alt="${p.name}"/>`
+          : `<div class="no-img-lg"><svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Sem imagem</span></div>`;
+        document.getElementById("mbody").innerHTML = `
+    <div class="mimg">${img}</div>
+    <div class="minfo">
+      ${bdg}
+      <div class="mname">${p.name}</div>
+      <div class="mprice">€${p.price.toFixed(2)}${op}</div>
+      <div class="mdesc">${p.desc}</div>
+      <div class="mactions">
+        <button class="btn-cart" onclick="addToCart(${p.id})">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Adicionar ao Carrinho
+        </button>
+        <button class="btn-buy" onclick="buyNow(${p.id})">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Comprar
+        </button>
+      </div>
+      <div class="mship">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Pagamento via MB Way · Contacta no Instagram
+      </div>
+    </div>`;
+        document.getElementById("mov").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeMov(e) {
+        if (e.target === document.getElementById("mov")) closeMov2();
+      }
+      function closeMov2() {
+        document.getElementById("mov").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      // ─── BUY NOW ───
+      function buyNow(id) {
+        const p = PRODUCTS.find((x) => x.id === id);
+        const msg = encodeURIComponent(
+          `Olá! Quero comprar: ${p ? p.name : "produto"} — €${p ? p.price.toFixed(2) : ""}`,
+        );
+        document.getElementById("iglink").href =
+          `https://www.instagram.com/${IG}/`;
+        closeMov2();
+        setTimeout(
+          () => document.getElementById("igov").classList.add("open"),
+          200,
+        );
+      }
+      function openIgNow() {
+        document.getElementById("iglink").href =
+          `https://www.instagram.com/${IG}/`;
+        document.getElementById("igov").classList.add("open");
+      }
+      function closeIgov(e) {
+        if (e.target === document.getElementById("igov"))
+          document.getElementById("igov").classList.remove("open");
+      }
+
+      // ─── CART ───
+      function addToCart(id) {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) return;
+        const ex = cart.find((x) => x.id === id);
+        if (ex) ex.qty++;
+        else cart.push({ ...p, qty: 1 });
+        updateCart();
+        showToast("Adicionado ao carrinho");
+      }
+      function removeFromCart(id) {
+        cart = cart.filter((x) => x.id !== id);
+        updateCart();
+      }
+      function changeQty(id, d) {
+        const it = cart.find((x) => x.id === id);
+        if (!it) return;
+        it.qty += d;
+        if (it.qty <= 0) return removeFromCart(id);
+        updateCart();
+      }
+      function updateCart() {
+        const total = cart.reduce((s, x) => s + x.qty, 0);
+        document.getElementById("cartBadge").textContent = total;
+        document.getElementById("dcount").textContent = total;
+        document.getElementById("dtotal").textContent =
+          `€${cart.reduce((s, x) => s + x.price * x.qty, 0).toFixed(2)}`;
+        document.getElementById("dfoot").style.display = cart.length
+          ? "block"
+          : "none";
+        const el = document.getElementById("ditems");
+        if (!cart.length) {
+          el.innerHTML = `<div class="empty-c"><svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><p>O teu carrinho está vazio</p></div>`;
+          return;
+        }
+        el.innerHTML = cart
+          .map((it) => {
+            const img = it.img
+              ? `<img src="${it.img}" alt="${it.name}"/>`
+              : `<svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:.25"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`;
+            return `<div class="citem">
+      <div class="cimg">${img}</div>
+      <div class="cinfo">
+        <div class="cname">${it.name}</div>
+        <div class="cprice">€${it.price.toFixed(2)}</div>
+        <div class="cqty">
+          <button class="qb" onclick="changeQty(${it.id},-1)">−</button>
+          <span class="qn">${it.qty}</span>
+          <button class="qb" onclick="changeQty(${it.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cdel" onclick="removeFromCart(${it.id})">✕</button>
+    </div>`;
+          })
+          .join("");
+      }
+      function toggleDrawer() {
+        document.getElementById("dov").classList.toggle("open");
+        document.getElementById("drawer").classList.toggle("open");
+      }
+
+      // ─── TOAST ───
+      let tt;
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(tt);
+        tt = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      renderGrid(PRODUCTS);
+    </script>
+  </body>
+</html>
